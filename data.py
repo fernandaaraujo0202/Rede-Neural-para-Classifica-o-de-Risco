@@ -25,5 +25,3 @@ for _ in range(N):
     risco.append(classe)
 dados = torch.tensor(dados, dtype=torch.float32)
 risco = torch.tensor(risco, dtype=torch.long)
-
-print("dada.risco:", risco.tolist())

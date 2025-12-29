@@ -15,7 +15,7 @@ y = data.risco
 dataset = TensorDataset(x, y)
 dataloader = torch.utils.data.DataLoader(dataset, batch_size=64, shuffle=True)
 
-for epoch in range(50):
+for epoch in range(500):
     for xdados, yrisco in dataloader:
 
         y = model.model(xdados)
@@ -30,5 +30,5 @@ for epoch in range(50):
 
         model.optimizer.step()
 
-    # if (epoch+1) % 1000 == 0:
-     #   print(f'Epoch [{epoch+1}/5000], Loss: {loss.item():.3f}')
+    if (epoch+1) % 100 == 0:
+        print(f'Epoch [{epoch+1}/100], Loss: {loss.item():.3f}')
