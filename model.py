@@ -5,9 +5,9 @@ import torch.optim as optim
 
 model = nn.Sequential(
     # Camada de entrada com 3 features + oculta com 16 neurônios
-    nn.Linear(3, 8),
+    nn.Linear(3, 16),
     nn.ReLU(),         # Função de ativação ReLU
-    nn.Linear(8, 3),  # Camada de saída com as 3 classes
+    nn.Linear(16, 3),  # Camada de saída com as 3 classes
 )
 
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)

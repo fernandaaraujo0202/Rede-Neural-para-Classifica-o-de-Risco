@@ -1,13 +1,18 @@
 import torch
-import torch.nn as nn
+import data
 import model
+from rule_based import regra_fixa
+import utils
+
+x = utils.normalizar_dados(data.dados)
+y = data.risco
 
 
 model.model.eval()
 
 with torch.no_grad():
     # dados de validação
-    dados_val = torch.tensor([
+    dados_val = (torch.tensor([
         [3100.0, 2.0, 1300.0],   # c = 900   -> 0
         [7800.0, 3.0, 2500.0],   # c = 1766  -> 1
         [16000.0, 2.0, 2000.0],  # c = 7000  -> 2
@@ -27,17 +32,18 @@ with torch.no_grad():
         [3600.0, 2.0, 1200.0],   # c = 1200  -> 0
         [9900.0, 2.0, 2500.0],   # c = 3700  -> 1
         [15000.0, 2.0, 1000.0],  # c = 7000  -> 2
-    ])
+    ]))
 
-    # normalizar os dados para ele não achar que algum feauture é mais importante que outro
-    val_norm = dados_val.clone()
+    dados_val_norm = utils.normalizar_dados(dados_val)
 
-    # escolhendo valores máximos para normalização
-    val_norm[:, 0] = dados_val[:, 0] / 20000   # renda
-    val_norm[:, 1] = dados_val[:, 1] / 5       # dependentes
-    val_norm[:, 2] = dados_val[:, 2] / 5000    # parcela
-
-    resultados = model.model(val_norm)
+    resultados = model.model(dados_val_norm)
 
     classe = torch.argmax(resultados, dim=1)
+    regra = regra_fixa(dados_val)
+
+    acertos = (classe == regra).sum().item()
+
+    print("Classes regra fixa:", regra.tolist())
     print("Classes previstas:", classe.tolist())
+    print(
+        f"Acurácia treino: {acertos}/{regra.size(0)} = {acertos/regra.size(0):.2%}")
