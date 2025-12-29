@@ -21,4 +21,8 @@ Classe 0: C < 1500
 Classe 1: 1500 <= C <= 4500
 Classe 2: C > 4500
 
+V1.0 - Devido a não-linearidade da regra, encontrei dificuldade para obter exito nas aproximações. Foi preciso aumentar os dados e as repetições do treino, além de diminuir o lr. 
+
+V2.0 - Na versão 2.0 foi introduzido a feature "C" nos dados, para que ele aprenda os limites.
+
 

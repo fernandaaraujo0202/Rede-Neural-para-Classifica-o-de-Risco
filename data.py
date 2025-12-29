@@ -2,7 +2,7 @@
 import torch
 import random
 
-N = 5000    # número de amostras
+N = 15000    # número de amostras
 
 dados = []
 risco = []
