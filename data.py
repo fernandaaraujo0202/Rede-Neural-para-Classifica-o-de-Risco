@@ -25,3 +25,6 @@ for _ in range(N):
     risco.append(classe)
 dados = torch.tensor(dados, dtype=torch.float32)
 risco = torch.tensor(risco, dtype=torch.long)
+
+#unique, counts = torch.unique(risco, return_counts=True)
+#print(dict(zip(unique.tolist(), counts.tolist())))

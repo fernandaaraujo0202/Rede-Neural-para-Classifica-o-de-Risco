@@ -4,7 +4,7 @@ import torch.nn as nn
 import torch.optim as optim
 
 model = nn.Sequential(
-    # Camada de entrada com 3 features + oculta com 16 neurônios
+    # Camada de entrada com 3 features
     nn.Linear(3, 32),
     nn.ReLU(),
     nn.Linear(32, 16),
