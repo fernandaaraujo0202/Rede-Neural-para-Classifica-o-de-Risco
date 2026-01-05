@@ -5,14 +5,10 @@ import torch.optim as optim
 
 model = nn.Sequential(
     # Camada de entrada com 3 features
-    nn.Linear(3, 32),
-    nn.ReLU(),
-    nn.Linear(32, 16),
-    nn.ReLU(),
-    nn.Linear(16, 8),
+    nn.Linear(3, 8),
     nn.ReLU(),
     nn.Linear(8, 3),  # Camada de saída com as 3 classes
 )
 
-optimizer = torch.optim.Adam(model.parameters(), lr=0.0005)
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 loss_fn = nn.CrossEntropyLoss()

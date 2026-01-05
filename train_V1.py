@@ -7,15 +7,16 @@ import utils
 
 model.model.train()
 
-x = utils.normalizar_dados(data.dados)
+x = data.dados
 y = data.risco
 
 # organizar os dados
 
 dataset = TensorDataset(x, y)
-dataloader = torch.utils.data.DataLoader(dataset, batch_size=256, shuffle=True)
+dataloader = torch.utils.data.DataLoader(
+    dataset, batch_size=256, shuffle=True)
 
-for epoch in range(10000):
+for epoch in range(1000):
     for xdados, yrisco in dataloader:
 
         y = model.model(xdados)
@@ -30,5 +31,5 @@ for epoch in range(10000):
 
         model.optimizer.step()
 
-    if (epoch+1) % 1000 == 0:
+    if (epoch+1) % 100 == 0:
         print(f'Epoch [{epoch+1}/100], Loss: {loss.item():.3f}')
