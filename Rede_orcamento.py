@@ -5,46 +5,51 @@ from torch.utils.data import DataLoader, TensorDataset
 # *************************************************
 # dados para treino (tem target)
 # *************************************************
-conjunto_dados = []
-conjunto_target = []
-
-for i in range(1000):
-    R = random.uniform(1000, 20000)  # renda
-    V = random.uniform(1000, 5000)  # valor
-    D = random.randint(0, 3)  # dependentes
-
-    # é um dado que entra no neurônio
-    x = [R/20000, V/5000, D/3]
-
-    conjunto_dados.append(x)
-
-    C = R - 2*V - 800 * D
-
-    if C < 2000:
-        classe = 0
-    elif 2000 <= C <= 4500:
-        classe = 1
-    else:
-        classe = 2
-
-    conjunto_target.append(classe)
-# resultado: conjunto_dados e conjunto_target são listas
 
 
-# transforma em tensor esses conjuntos de dados
-conjunto_dados = torch.tensor(conjunto_dados, dtype=torch.float32)
-conjunto_target = torch.tensor(conjunto_target, dtype=torch.long)
-# resultado:  conjunto_dados é uma matriz e cada linha é um [R,V,D]  e conjunto_target é uma matriz linha com as classes
+def gerar_dados():
+    conjunto_dados = []
+    conjunto_target = []
 
-# *************************************************
-#  Manipulação dos dados
-# *************************************************
+    for i in range(1000):
+        R = random.uniform(1000, 20000)  # renda
+        V = random.uniform(1000, 5000)  # valor
+        D = random.randint(0, 3)  # dependentes
 
-# definindo dados que serão maninulados na avaliação
+        # é um dado que entra no neurônio
+        x = [R/20000, V/5000, D/3]
 
-# print(dataset[0]) mostra o primeiro conjunto de dados
-dataset = TensorDataset(conjunto_dados, conjunto_target)
-dataloader = torch.utils.data.DataLoader(dataset, batch_size=2, shuffle=True)
+        conjunto_dados.append(x)
+
+        C = R - 2*V - 800 * D
+
+        if C < 2000:
+            classe = 0
+        elif 2000 <= C <= 4500:
+            classe = 1
+        else:
+            classe = 2
+
+        # resultado: conjunto_dados e conjunto_target são listas
+        conjunto_target.append(classe)
+
+    # transforma em tensor esses conjuntos de dados
+    conjunto_dados = torch.tensor(conjunto_dados, dtype=torch.float32)
+    conjunto_target = torch.tensor(conjunto_target, dtype=torch.long)
+
+    # *************************************************
+    #  Manipulação dos dados
+    # *************************************************
+
+    # definindo dados que serão maninulados na avaliação
+    # print(dataset[0]) mostra o primeiro conjunto de dados
+
+    dataset = TensorDataset(conjunto_dados, conjunto_target)
+    dataloader = torch.utils.data.DataLoader(
+        dataset, batch_size=2, shuffle=True)
+    # resultado:  conjunto_dados é uma matriz e cada linha é um [R,V,D]  e conjunto_target é uma matriz linha com as classes
+    return dataloader
+
 
 # *******************************************************
 #  Definindo Rede Neural Artificial a partir da classe nn.
@@ -87,7 +92,7 @@ loss_fn = nn.CrossEntropyLoss()
 
 def train(dataloader, model, optimizer, loss_fn):
     model.train()
-    for batch, (x, y) in enumerate(dataloader):
+    for x, y in dataloader:
 
         predicao = model(x)  # faz previsão
         loss = loss_fn(predicao, y)  # compara com o valor de y
@@ -95,6 +100,7 @@ def train(dataloader, model, optimizer, loss_fn):
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()  # recalcula todos os pesos
+    return (loss)
 
 # *************************************************
 # Função de validação
@@ -102,6 +108,7 @@ def train(dataloader, model, optimizer, loss_fn):
 
 
 def validation(dataloader, model, loss_fn):
+
     size = len(dataloader.dataset)  # total de dados para validar
     num_batches = len(dataloader)
 
@@ -124,26 +131,25 @@ def validation(dataloader, model, loss_fn):
 # *************************************************
 
 
+dataloader = gerar_dados()
+
 for epoch in range(100):
 
-    train(dataloader, model, optimizer, loss_fn)
+    loss = train(dataloader, model, optimizer, loss_fn)
 
     if epoch % 10 == 0:
-        loss_v, acc = validation(dataloader, model, loss_fn)
-        print(
-            f"Época {epoch+1:3d}: Perda = {loss_v:.4f} | Acurácia = {acc*100:>5.1f}%")
+        print(f"epoch: {epoch}| Loss: {loss} ")
+
 
 # *******************************************
 # Testando com dados nunca vistos
 # ********************************************
 
-model.eval()
-renda_exemplo = 5000 / 20000
-valor_exemplo = 300 / 20000
-dep_exemplo = 1 / 3
 
-entrada = torch.tensor([[renda_exemplo, valor_exemplo, dep_exemplo]])
-predicao = model(entrada)
-classe_prevista = predicao.argmax(1).item()
+for i in range(5):
 
-print(f"Para R=15000, V=3000, D=1, a rede previu a Classe: {classe_prevista}")
+    dataloader = gerar_dados()
+
+    loss_v, acc = validation(dataloader, model, loss_fn)
+
+    print(f"Época {i}: Perda = {loss_v:.4f} | Acurácia = {acc*100:>5.1f}%")
