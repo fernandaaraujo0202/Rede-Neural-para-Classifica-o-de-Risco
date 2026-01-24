@@ -1,5 +1,7 @@
 # Classificador de Risco - Projeto de Estudo
 
+![Status do Projeto](https://img.shields.io/badge/status-concluído-green)
+
 Este repositório é um espaço dedicado ao **estudo e prática** de Python, automação web e inteligência artificial. 
 Aqui eu uso PyTorch e treino um modelo de rede neural para aprender padrões baseados em 3 variáveis:
 
