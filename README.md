@@ -1,25 +1,30 @@
-Classificando o risco de se endividar ao comparar um apartamento
+# Classificador de Risco - Projeto de Estudo
 
-Esse é um projeto que simula a classificaçãode riscos de uma pessoa se endividar ao fazer uma compra em parcelas no valor entre 1000 e 5000 reais. 
+Este repositório é um espaço dedicado ao **estudo e prática** de Python, automação web e inteligência artificial. 
+Aqui eu uso PyTorch e treino um modelo de rede neural para aprender padrões baseados em 3 variáveis:
 
-Para isso, os dados de entradas devem ser:
+* **Renda mensal (R)**
+* **Quantidade de dependentes (D)**
+* **Valor da parcela (V)**
 
-- Renda mensal (R)
-- Quantidade de dependentes da renda (D)
-- Valor da parcela (V)
+**Regra de Negócio para Treinamento:**
 
-Os dados de saída são:
+Para gerar os rótulos (labels) de treino, usei uma métrica de capacidade financeira ($C$):
 
-- Risco baixo (0)
-- Risco médio (1)
-- Risco alto (2)
+$$C = R - (2 \times V) - (800 \times D)$$
 
-Os rótulos foram gerados a partir de uma regra financeira simplificada, utilizada apenas para criar o conjunto de treinamento. O modelo não tem acesso a essa regra, aprendendo o padrão apenas a partir dos exemplos fornecidos.
+| Capacidade ($C$)| Classe de Risco | Descrição |
+| :--- | :--- | :--- |
+| $C < 2000$ | **0 (Baixo)** | Baixa probabilidade de comprometimento. |
+| $2000 \le C \le 4500$ | **1 (Médio)** | Alerta moderado sobre a renda. |
+| $C > 4500$ | **2 (Alto)** | Alto comprometimento da renda mensal. |
 
-Para os dados de treino:  C = R - 2 * V - 800 * D
-Classe 0: C < 2000
-Classe 1: 2000 <= C <= 4500
-Classe 2: C > 4500
+> **Nota de estudo:** O modelo de IA não tem acesso à fórmula acima. Ele busca induzir essa lógica apenas observando os exemplos do conjunto de dados.
 
+---
 
-Para a versão 2...
+## Como rodar
+
+```
+python Rede_orcamento.py
+```

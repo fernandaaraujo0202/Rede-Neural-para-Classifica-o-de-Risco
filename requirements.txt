@@ -1,0 +1,8 @@
+# Automação Web
+selenium
+
+# Manipulação de Dados
+pandas
+
+# Inteligência Artificial / Deep Learning
+torch

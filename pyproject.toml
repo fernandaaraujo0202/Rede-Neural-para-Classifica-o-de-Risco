@@ -1,0 +1,7 @@
+[project]
+name = "ia-rede-neural-classificacao"
+version = "0.1.0"
+description = "Rede neural simples para classificar riscos"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
